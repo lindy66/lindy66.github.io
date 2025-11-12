@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2025年11月旅游信息系党支部党史知识答题活动</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义主题 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#C41E3A',      // 中国红
+            secondary: '#1E3A8A',    // 深蓝
+            accent: '#FBBF24',       // 金色
+            neutral: '#F3F4F6',      // 浅灰背景
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-shadow {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      }
+      .transition-custom {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .scale-hover {
+        transition: transform 0.2s ease-in-out;
+      }
+      .scale-hover:hover {
+        transform: scale(1.02);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+  <!-- 顶部导航栏 -->
+  <header class="bg-primary text-white shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-book text-2xl" aria-hidden="true"></i>
+        <h1 class="text-xl md:text-2xl font-bold">党史知识答题活动</h1>
+      </div>
+      <div class="hidden md:block">
+        <p class="text-sm opacity-90">旅游信息系党支部 · 2025年11月</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="container mx-auto px-4 py-8 max-w-4xl">
+    <!-- 活动介绍 (初始显示) -->
+    <section id="intro" class="text-center mb-8">
+      <div class="bg-white rounded-xl p-6 md:p-8 card-shadow mb-6">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">党史知识答题挑战</h2>
+        <p class="text-gray-700 mb-6 leading-relaxed">
+          为深入学习党史知识，传承红色基因，旅游信息系党支部特举办此次党史知识答题活动。
+          本次答题共10题，每题10分，满分100分。题目难度将逐渐增加，
+          请选择每个历史事件对应的正确年份。
+        </p>
+        <button id="start-btn" class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-lg transition-custom scale-hover">
+          开始答题 <i class="fa fa-arrow-right ml-2"></i>
+        </button>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-lg p-4 shadow flex items-center">
+          <i class="fa fa-info-circle text-secondary text-2xl mr-3"></i>
+          <p class="text-gray-700">共10道题目，每题10分，满分100分</p>
+        </div>
+        <div class="bg-white rounded-lg p-4 shadow flex items-center">
+          <i class="fa fa-lightbulb-o text-accent text-2xl mr-3"></i>
+          <p class="text-gray-700">难度逐渐增加，认真思考后选择</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 答题区域 (初始隐藏) -->
+    <section id="quiz-section" class="hidden">
+      <!-- 进度条 -->
+      <div class="mb-6">
+        <div class="flex justify-between text-sm text-gray-600 mb-2">
+          <span>进度: <span id="progress-text">0/10</span></span>
+          <span>当前得分: <span id="score-text">0</span>/100</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2.5">
+          <div id="progress-bar" class="bg-primary h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 题目卡片 -->
+      <div id="question-card" class="bg-white rounded-xl p-6 md:p-8 card-shadow transition-custom mb-8">
+        <div class="flex justify-between items-start mb-6">
+          <h3 class="text-lg font-bold text-secondary" id="question-number">第1题</h3>
+          <div id="timer" class="bg-neutral px-3 py-1 rounded-full text-sm font-medium">
+            <i class="fa fa-clock-o mr-1"></i> <span id="time-left">20</span>s
+          </div>
+        </div>
+        
+        <div class="mb-8">
+          <p class="text-gray-800 text-lg leading-relaxed" id="event-description">加载中...</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="options-container">
+          <!-- 选项将通过JS动态生成 -->
+        </div>
+      </div>
+      
+      <!-- 提示信息 -->
+      <div id="feedback" class="hidden p-4 rounded-lg mb-6 text-center"></div>
+      
+      <!-- 下一题按钮 (初始隐藏) -->
+      <div class="text-center">
+        <button id="next-btn" class="hidden bg-secondary hover:bg-secondary/90 text-white font-bold py-3 px-8 rounded-lg transition-custom scale-hover">
+          下一题 <i class="fa fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 结果区域 (初始隐藏) -->
+    <section id="result-section" class="hidden text-center">
+      <div class="bg-white rounded-xl p-6 md:p-8 card-shadow mb-8">
+        <div class="mb-6 inline-block">
+          <div class="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+            <i class="fa fa-trophy text-5xl text-accent" aria-hidden="true"></i>
+          </div>
+        </div>
+        
+        <h2 class="text-2xl md:text-3xl font-bold text-primary mb-4">答题完成！</h2>
+        
+        <div class="mb-6">
+          <p class="text-gray-700 mb-2">你的最终得分是：</p>
+          <p class="text-4xl font-bold text-secondary" id="final-score">0</p>
+        </div>
+        
+        <div id="result-message" class="mb-8 p-4 rounded-lg text-gray-700 bg-neutral"></div>
+        
+        <button id="restart-btn" class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-lg transition-custom scale-hover">
+          重新答题 <i class="fa fa-refresh ml-2"></i>
+        </button>
+      </div>
+      
+      <!-- 答题情况回顾 -->
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <h3 class="text-xl font-bold text-secondary mb-4">答题回顾</h3>
+        <div id="review-container" class="space-y-3">
+          <!-- 回顾内容将通过JS动态生成 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white mt-12 py-6">
+    <div class="container mx-auto px-4 text-center text-sm opacity-80">
+      <p>© 2025 旅游信息系党支部 版权所有</p>
+    </div>
+  </footer>
+
+  <script>
+    // 党史事件数据
+    const events = [
+      {
+        id: 1,
+        description: "中共一大：中国共产党成立，中国革命面貌焕然一新。",
+        correctYear: 1921,
+        options: [1919, 1921, 1927]
+      },
+      {
+        id: 2,
+        description: "遵义会议：确立毛泽东在党中央和红军的领导地位，是生死攸关的转折点。",
+        correctYear: 1935,
+        options: [1931, 1935, 1937]
+      },
+      {
+        id: 3,
+        description: "抗日战争胜利：党领导人民取得反侵略战争胜利，提升国际地位。",
+        correctYear: 1945,
+        options: [1943, 1945, 1947]
+      },
+      {
+        id: 4,
+        description: "中共七大：确立毛泽东思想为党的指导思想。",
+        correctYear: 1945,
+        options: [1943, 1945, 1949]
+      },
+      {
+        id: 5,
+        description: "新中国成立：推翻 “三座大山”，实现民族独立和人民解放。",
+        correctYear: 1949,
+        options: [1945, 1949, 1953]
+      },
+      {
+        id: 6,
+        description: "十一届三中全会：作出改革开放决策，开启社会主义现代化新时期。",
+        correctYear: 1978,
+        options: [1976, 1978, 1982]
+      },
+      {
+        id: 7,
+        description: "中共十二大：提出 “建设有中国特色的社会主义” 重大命题。",
+        correctYear: 1982,
+        options: [1978, 1982, 1987]
+      },
+      {
+        id: 8,
+        description: "香港回归：推进祖国和平统一大业。",
+        correctYear: 1997,
+        options: [1995, 1997, 1999]
+      },
+      {
+        id: 9,
+        description: "中共十八大：开启中国特色社会主义新时代，提出 “中国梦”。",
+        correctYear: 2012,
+        options: [2007, 2012, 2017]
+      },
+      {
+        id: 10,
+        description: "脱贫攻坚战全面胜利：历史性解决绝对贫困问题，兑现庄严承诺。",
+        correctYear: 2021,
+        options: [2019, 2020, 2021]
+      }
+    ];
+
+    // 全局变量
+    let currentQuestion = 0;
+    let score = 0;
+    let timer;
+    let timeLeft;
+    let userAnswers = []; // 存储用户答案
+    let shuffledEvents = []; // 存储打乱顺序后的事件
+
+    // DOM 元素
+    const introSection = document.getElementById('intro');
+    const quizSection = document.getElementById('quiz-section');
+    const resultSection = document.getElementById('result-section');
+    const startBtn = document.getElementById('start-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const eventDescription = document.getElementById('event-description');
+    const optionsContainer = document.getElementById('options-container');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+    const scoreText = document.getElementById('score-text');
+    const questionNumber = document.getElementById('question-number');
+    const feedback = document.getElementById('feedback');
+    const finalScore = document.getElementById('final-score');
+    const resultMessage = document.getElementById('result-message');
+    const reviewContainer = document.getElementById('review-container');
+    const timeLeftElement = document.getElementById('time-left');
+    const timerElement = document.getElementById('timer');
+
+    // 打乱数组顺序的函数
+    function shuffleArray(array) {
+      // 创建数组副本以避免修改原数组
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    // 开始答题
+    startBtn.addEventListener('click', () => {
+      // 打乱事件顺序
+      shuffledEvents = shuffleArray(events);
+      
+      introSection.classList.add('hidden');
+      quizSection.classList.remove('hidden');
+      loadQuestion(currentQuestion);
+    });
+
+    // 下一题
+    nextBtn.addEventListener('click', () => {
+      // 重置反馈和下一题按钮
+      feedback.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      
+      // 清除当前计时器
+      clearInterval(timer);
+      
+      // 加载下一题
+      currentQuestion++;
+      if (currentQuestion < shuffledEvents.length) {
+        loadQuestion(currentQuestion);
+      } else {
+        // 所有题目完成，显示结果
+        showResult();
+      }
+    });
+
+    // 重新答题
+    restartBtn.addEventListener('click', () => {
+      // 重置变量
+      currentQuestion = 0;
+      score = 0;
+      userAnswers = [];
+      
+      // 更新UI
+      resultSection.classList.add('hidden');
+      quizSection.classList.remove('hidden');
+      scoreText.textContent = '0';
+      progressBar.style.width = '0%';
+      progressText.textContent = '0/10';
+      
+      // 重新打乱事件顺序并加载第一题
+      shuffledEvents = shuffleArray(events);
+      loadQuestion(currentQuestion);
+    });
+
+    // 加载题目
+    function loadQuestion(index) {
+      const event = shuffledEvents[index];
+      
+      // 更新题目信息
+      questionNumber.textContent = `第${index + 1}题`;
+      eventDescription.textContent = event.description;
+      
+      // 更新进度
+      const progress = ((index + 1) / shuffledEvents.length) * 100;
+      progressBar.style.width = `${progress}%`;
+      progressText.textContent = `${index + 1}/10`;
+      
+      // 生成选项
+      optionsContainer.innerHTML = '';
+      
+      // 随机排序选项
+      const shuffledOptions = [...event.options].sort(() => Math.random() - 0.5);
+      
+      shuffledOptions.forEach(option => {
+        const optionElement = document.createElement('button');
+        optionElement.className = 'option-btn bg-neutral hover:bg-gray-200 text-gray-800 font-medium py-3 px-4 rounded-lg transition-custom scale-hover';
+        optionElement.textContent = option;
+        optionElement.dataset.year = option;
+        
+        optionElement.addEventListener('click', () => {
+          checkAnswer(option, event.correctYear, optionElement);
+        });
+        
+        optionsContainer.appendChild(optionElement);
+      });
+      
+      // 设置计时器（难度递增：时间递减）
+      timeLeft = 20 - index * 1; // 从20秒开始，每题减少1秒
+      if (timeLeft < 5) timeLeft = 5; // 最少5秒
+      timeLeftElement.textContent = timeLeft;
+      
+      // 重置计时器样式
+      timerElement.className = 'bg-neutral px-3 py-1 rounded-full text-sm font-medium';
+      
+      // 启动计时器
+      clearInterval(timer);
+      timer = setInterval(() => {
+        timeLeft--;
+        timeLeftElement.textContent = timeLeft;
+        
+        // 时间快用完时提醒
+        if (timeLeft <= 5) {
+          timerElement.className = 'bg-primary/20 text-primary px-3 py-1 rounded-full text-sm font-medium';
+        }
+        
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          // 时间到，自动判错
+          const allOptions = document.querySelectorAll('.option-btn');
+          allOptions.forEach(btn => {
+            if (parseInt(btn.dataset.year) === event.correctYear) {
+              btn.classList.remove('bg-neutral', 'hover:bg-gray-200');
+              btn.classList.add('bg-green-100', 'text-green-800', 'border-2', 'border-green-500');
+            }
+            btn.disabled = true;
+          });
+          
+          // 记录答案
+          userAnswers.push({
+            question: event.description,
+            userAnswer: null,
+            correctAnswer: event.correctYear,
+            isCorrect: false
+          });
+          
+          // 显示反馈
+          showFeedback(false, event.correctYear);
+        }
+      }, 1000);
+    }
+
+    // 检查答案
+    function checkAnswer(selectedYear, correctYear, selectedElement) {
+      clearInterval(timer);
+      
+      // 禁用所有选项
+      const allOptions = document.querySelectorAll('.option-btn');
+      allOptions.forEach(btn => {
+        btn.disabled = true;
+        
+        // 标记正确答案
+        if (parseInt(btn.dataset.year) === correctYear) {
+          btn.classList.remove('bg-neutral', 'hover:bg-gray-200');
+          btn.classList.add('bg-green-100', 'text-green-800', 'border-2', 'border-green-500');
+        }
+      });
+      
+      // 判断答案是否正确
+      const isCorrect = selectedYear === correctYear;
+      
+      // 标记用户选择
+      if (!isCorrect) {
+        selectedElement.classList.remove('bg-neutral', 'hover:bg-gray-200');
+        selectedElement.classList.add('bg-red-100', 'text-red-800', 'border-2', 'border-red-500');
+      }
+      
+      // 记录分数
+      if (isCorrect) {
+        score += 10;
+        scoreText.textContent = score;
+      }
+      
+      // 记录答案
+      userAnswers.push({
+        question: shuffledEvents[currentQuestion].description,
+        userAnswer: selectedYear,
+        correctAnswer: correctYear,
+        isCorrect: isCorrect
+      });
+      
+      // 显示反馈
+      showFeedback(isCorrect, correctYear);
+    }
+
+    // 显示反馈
+    function showFeedback(isCorrect, correctYear) {
+      feedback.classList.remove('hidden');
+      
+      if (isCorrect) {
+        feedback.className = 'p-4 rounded-lg mb-6 text-center bg-green-100 text-green-800';
+        feedback.innerHTML = `<i class="fa fa-check-circle mr-2"></i> 恭喜，回答正确！`;
+      } else {
+        feedback.className = 'p-4 rounded-lg mb-6 text-center bg-red-100 text-red-800';
+        feedback.innerHTML = `<i class="fa fa-times-circle mr-2"></i> 回答错误，正确答案是 ${correctYear} 年。`;
+      }
+      
+      // 显示下一题按钮
+      nextBtn.classList.remove('hidden');
+    }
+
+    // 显示结果
+    function showResult() {
+      quizSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+      
+      // 显示最终得分
+      finalScore.textContent = score;
+      
+      // 根据得分显示不同的消息
+      let message = '';
+      if (score === 100) {
+        message = '<p>太棒了！你对党史知识了如指掌，满分通过！</p><p class="mt-2">继续保持这种学习热情，传承红色基因！</p>';
+      } else if (score >= 80) {
+        message = '<p>优秀！你对党史知识有很好的掌握。</p><p class="mt-2">继续学习，你会有更深的理解！</p>';
+      } else if (score >= 60) {
+        message = '<p>不错！你已经掌握了基本的党史知识。</p><p class="mt-2">继续努力，加深学习，你会有更大进步！</p>';
+      } else {
+        message = '<p>看来你还需要加强党史知识的学习。</p><p class="mt-2">多了解党的历史，对你会有很大帮助！</p>';
+      }
+      resultMessage.innerHTML = message;
+      
+      // 生成答题回顾
+      reviewContainer.innerHTML = '';
+      userAnswers.forEach((answer, index) => {
+        const reviewItem = document.createElement('div');
+        reviewItem.className = `p-3 rounded-lg ${answer.isCorrect ? 'bg-green-50' : 'bg-red-50'}`;
+        
+        reviewItem.innerHTML = `
+          <p class="font-medium mb-1">第${index + 1}题：${answer.question}</p>
+          <p class="text-sm">
+            你的答案: ${answer.userAnswer || '未作答'} 
+            ${!answer.isCorrect ? `<span class="ml-2">正确答案: ${answer.correctAnswer}</span>` : ''}
+          </p>
+        `;
+        
+        reviewContainer.appendChild(reviewItem);
+      });
+    }
+  </script>
+</body>
+</html>
